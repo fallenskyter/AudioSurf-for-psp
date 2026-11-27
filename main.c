@@ -2,7 +2,7 @@
  * AudioRush PSP v0.3
  * Homebrew rhythm-racer prototype for PSP / PSPSDK.
  *
- * Music: ms0:/MUSIC/*.mp3
+ * Music files are loaded from the MUSIC folder.
  * Controls: D-pad / analog left-right, X confirm, O back, START pause.
  *
  * This is an original game inspired by music-racing mechanics.
@@ -181,8 +181,8 @@ static void stopMusic(void) {
 
 static int refillMp3(void) {
     unsigned char *dst = NULL;
-    unsigned long writeBytes = 0;
-    unsigned long readPos = 0;
+    SceInt32 writeBytes = 0;
+    SceInt32 readPos = 0;
     int r = sceMp3GetInfoToAddStreamData(mp3Handle, &dst,
                                           &writeBytes, &readPos);
     if (r < 0 || writeBytes == 0) return 0;
