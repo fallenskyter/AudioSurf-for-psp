@@ -1,0 +1,28 @@
+
+name: Build AudioRush PSP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Compile PSP game
+        run: make
+
+      - name: Upload EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: AudioRush-PSP
+          path: EBOOT.PBP
+          if-no-files-found: error
