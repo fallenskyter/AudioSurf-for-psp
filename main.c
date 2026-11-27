@@ -146,7 +146,7 @@ static void scanMusic(void) {
     SceIoDirent ent;
     memset(&ent, 0, sizeof(ent));
     while (songCount < MAX_SONGS && sceIoDread(dir, &ent) > 0) {
-        if (!(ent.d_stat.st_attr & FIO_ATTR_DIRECTORY)) {
+      if (!(ent.d_stat.st_attr & FIO_S_IFDIR)) {
             size_t len = strlen(ent.d_name);
             if (len > 4 && strcasecmp(ent.d_name + len - 4, ".mp3") == 0) {
                 strncpy(songNames[songCount], ent.d_name,
